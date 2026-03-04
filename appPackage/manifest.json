@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "{{BOT_ID}}",
+  "developer": {
+    "name": "Buk",
+    "websiteUrl": "https://www.buk.cl",
+    "privacyUrl": "https://www.buk.cl/privacy",
+    "termsOfUseUrl": "https://www.buk.cl/terms"
+  },
+  "name": {
+    "short": "Teams Event Notifier",
+    "full": "Teams Event Notifier - Lambda Integration"
+  },
+  "description": {
+    "short": "Notifica eventos de Teams a AWS Lambda",
+    "full": "Aplicación multi-tenant que captura eventos de Microsoft Teams (mensajes, miembros, canales, reacciones) y los envía como notificaciones a un endpoint de AWS Lambda configurado por cada tenant."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#5B5FC7",
+  "bots": [
+    {
+      "botId": "{{BOT_ID}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupChat"],
+          "commands": [
+            {
+              "title": "configurar",
+              "description": "Configura el host de tu organización"
+            },
+            {
+              "title": "estado",
+              "description": "Muestra la configuración actual del tenant"
+            },
+            {
+              "title": "ayuda",
+              "description": "Muestra la lista de comandos disponibles"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": []
+}
